@@ -21,7 +21,7 @@ AI pipeline, and publish to a native blog.
 | Framework | Next.js 16 (App Router, Turbopack) | Full-stack in one repo, Vercel-native |
 | Hosting | Vercel | Auto-deploy from GitHub `main` |
 | Database/Auth | Supabase (Postgres + `@supabase/ssr`) | Auth, RLS, generous free tier |
-| AI | OpenAI `gpt-5.6-terra` (brief + article generation), `gpt-5-mini` (risk scoring) | Quality for writing, cheap for scoring |
+| AI | OpenAI `gpt-5.6-terra` (brief + article generation), `gpt-5.6-luna` (risk scoring) | Quality for writing, cheap for scoring |
 | Payments | Lemon Squeezy (Merchant of Record) | Works for a Pakistan-based seller; handles global tax/VAT |
 | Email | Resend (domain `rankinseo.xyz` verified) | Finder report emails, Write for Us alerts |
 | Blog CMS | Native (`/blog` route, Supabase-backed) | Originally Webflow via MCP export - abandoned (see section 7) |
@@ -68,7 +68,7 @@ Manual generation from the dashboard ("Launch Pipeline",
    generates slug, title and meta description, injects a single `<h1>`, and
    adds a calculator CTA for matching trade keywords (`matchTrade()` in
    `lib/tradeCalculators.ts`).
-3. **Risk scoring** - secondary LLM call (`gpt-5-mini`), returns structured
+3. **Risk scoring** - secondary LLM call (`gpt-5.6-luna`), returns structured
    risk score + flags. Articles scoring below 30 auto-approve; others land
    in `pending_review`.
 

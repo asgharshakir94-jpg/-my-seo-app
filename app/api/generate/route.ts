@@ -179,7 +179,7 @@ Return ONLY the JSON object.`;
 async function scoreArticleRisk(openai: OpenAI, articleHtml: string, requestId: string) {
   try {
     const response = await openai.chat.completions.create({
-      model: 'gpt-5-mini',
+      model: 'gpt-5.6-luna',
       messages: [
         { role: 'system', content: RISK_SYSTEM_PROMPT },
         { role: 'user', content: articleHtml },
