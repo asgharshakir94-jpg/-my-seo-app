@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: "AI SEO Articles for Roofers, HVAC & Solar | RankinSEO",
   description:
     "AI-written, search-optimized articles for roofing, HVAC, solar, plumbing and electrical businesses. Pick a keyword, review, publish. 14-day free trial.",
+  other: {
+    "google-adsense-account": "ca-pub-4792251512234769",
+  },
 };
 
 
