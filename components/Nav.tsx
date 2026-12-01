@@ -63,6 +63,14 @@ export default function Nav() {
             Blog
           </Link>
           <Link
+            href="/learn"
+            className={`transition-colors ${
+              pathname?.startsWith("/learn") ? "text-accent-text font-semibold" : "hover:text-ink"
+            }`}
+          >
+            Learn
+          </Link>
+          <Link
             href="/tools"
             className={`transition-colors ${
               pathname?.startsWith("/tools") ? "text-accent-text font-semibold" : "hover:text-ink"
@@ -155,6 +163,7 @@ export default function Nav() {
           <a href="/#features" onClick={closeMenu} className={mobileLink}>What's Inside</a>
           <a href="/#pricing" onClick={closeMenu} className={mobileLink}>Pricing</a>
           <Link href="/blog" onClick={closeMenu} className={mobileLink}>Blog</Link>
+          <Link href="/learn" onClick={closeMenu} className={mobileLink}>Learn</Link>
           <Link href="/tools" onClick={closeMenu} className={mobileLink}>Tools</Link>
           <a href="/#security" onClick={closeMenu} className={mobileLink}>Security</a>
           <a href="/#faq" onClick={closeMenu} className={mobileLink}>FAQ</a>
