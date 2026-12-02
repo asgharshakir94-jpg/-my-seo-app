@@ -6,6 +6,29 @@ export const metadata: Metadata = {
   description:
     "Plain-English SEO guides for roofers, plumbers, HVAC, solar and other trades businesses: technical basics, links, local SEO, costs and AI.",
   alternates: { canonical: "https://rankinseo.xyz/learn/" },
+  openGraph: {
+    title: "Learn SEO for Trades Businesses | RankinSEO",
+    description:
+      "28 free plain-English SEO guides for roofers, plumbers, HVAC, solar and electrical businesses.",
+    url: "https://rankinseo.xyz/learn/",
+    siteName: "RankinSEO",
+    type: "website",
+    images: [
+      {
+        url: "https://rankinseo.xyz/learn-og.png",
+        width: 1200,
+        height: 630,
+        alt: "Learn SEO for Trades Businesses: 28 free guides",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learn SEO for Trades Businesses | RankinSEO",
+    description:
+      "28 free plain-English SEO guides for roofers, plumbers, HVAC, solar and electrical businesses.",
+    images: ["https://rankinseo.xyz/learn-og.png"],
+  },
 };
 
 type Item = { slug: string; title: string };
