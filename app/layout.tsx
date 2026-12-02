@@ -27,6 +27,22 @@ export const metadata: Metadata = {
   title: "AI SEO Articles for Roofers, HVAC & Solar | RankinSEO",
   description:
     "AI-written, search-optimized articles for roofing, HVAC, solar, plumbing and electrical businesses. Pick a keyword, review, publish. 14-day free trial.",
+  openGraph: {
+    siteName: "RankinSEO",
+    type: "website",
+    images: [
+      {
+        url: "/home-og.png",
+        width: 1200,
+        height: 630,
+        alt: "RankinSEO: done-for-you SEO for roofers, HVAC, solar and plumbing",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/home-og.png"],
+  },
   other: {
     "google-adsense-account": "ca-pub-4792251512234769",
   },
