@@ -62,6 +62,16 @@ const nextConfig: NextConfig = {
         destination: '/blog/how-to-clear-a-main-sewer-line-clog/',
         statusCode: 301,
       },
+      {
+        source: '/seo-for-plumbers-in-ohio',
+        destination: '/blog/seo-for-plumbers-in-ohio/',
+        permanent: true,
+      },
+      {
+        source: '/roofing-contractor-near-me',
+        destination: '/blog/roofing-contractor-near-me/',
+        permanent: true,
+      },
     ];
   },
 };
