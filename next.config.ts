@@ -72,6 +72,11 @@ const nextConfig: NextConfig = {
         destination: '/blog/roofing-contractor-near-me/',
         permanent: true,
       },
+      {
+        source: '/how-to-fix-404-errors',
+        destination: '/blog/how-to-fix-404-errors/',
+        permanent: true,
+      },
     ];
   },
 };
