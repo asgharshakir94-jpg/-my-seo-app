@@ -77,6 +77,21 @@ const nextConfig: NextConfig = {
         destination: '/blog/how-to-fix-404-errors/',
         permanent: true,
       },
+      {
+        source: '/exclusive-vs-shared-roofing-leads-what-vendors-dont-tell-you',
+        destination: '/blog/exclusive-vs-shared-roofing-leads-what-vendors-dont-tell-you/',
+        permanent: true,
+      },
+      {
+        source: '/why-homeowners-cant-find-your-general-contracting-business-online',
+        destination: '/blog/why-homeowners-cant-find-your-general-contracting-business-online/',
+        permanent: true,
+      },
+      {
+        source: '/hvac-supply-near-me',
+        destination: '/blog/hvac-supply-near-me/',
+        permanent: true,
+      },
     ];
   },
 };
