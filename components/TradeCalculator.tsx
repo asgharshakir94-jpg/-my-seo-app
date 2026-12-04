@@ -213,4 +213,25 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
           </div>
 
           <div className="mt-6 rounded-xl bg-paper border border-line p-4">
-            <p className="text-sm text-ink/70">Break-even price per {jobUnitLabel}</p>
+          <p className="text-sm text-ink/70">Break-even price per {jobUnitLabel}</p>
+          <p className="text-xl font-semibold text-ink mt-0.5">{fmt(results.breakEvenPrice)}</p>
+            <p className="text-xs text-ink/60 mt-1">
+              Charging below this loses you money once labor, fuel, and overhead are covered.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p className="text-sm text-ink/70">Want more customers finding pages like this one?</p>
+
+        <a
+          href="/audit"
+          className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-from to-accent-from px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity"
+        >
+          Run a free SEO audit
+        </a>
+      </div>
+    </div>
+  );
+}
