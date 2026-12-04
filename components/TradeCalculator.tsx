@@ -11,27 +11,44 @@ const CURRENCIES = {
 
 type CurrencyKey = keyof typeof CURRENCIES;
 
+// Empty or invalid text counts as 0 in the maths
+const toNum = (s: string) => {
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : 0;
+};
+
+const inputClass =
+  'w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from';
+
 export default function TradeCalculator({ config }: { config: TradeCalculatorConfig }) {
   const { jobUnitLabel, defaults } = config;
 
   const [currency, setCurrency] = useState<CurrencyKey>('USD');
-  const [jobsPerMonth, setJobsPerMonth] = useState(defaults.jobsPerMonth);
-  const [pricePerJob, setPricePerJob] = useState(defaults.pricePerJob);
-  const [hoursPerJob, setHoursPerJob] = useState(defaults.hoursPerJob);
-  const [laborCostPerHour, setLaborCostPerHour] = useState(defaults.laborCostPerHour);
-  const [vehicleFuelPerJob, setVehicleFuelPerJob] = useState(defaults.vehicleFuelPerJob);
-  const [monthlyOverhead, setMonthlyOverhead] = useState(defaults.monthlyOverhead);
+  // Inputs are kept as text so an empty box can stay empty
+  const [jobsPerMonth, setJobsPerMonth] = useState(String(defaults.jobsPerMonth));
+  const [pricePerJob, setPricePerJob] = useState(String(defaults.pricePerJob));
+  const [hoursPerJob, setHoursPerJob] = useState(String(defaults.hoursPerJob));
+  const [laborCostPerHour, setLaborCostPerHour] = useState(String(defaults.laborCostPerHour));
+  const [vehicleFuelPerJob, setVehicleFuelPerJob] = useState(String(defaults.vehicleFuelPerJob));
+  const [monthlyOverhead, setMonthlyOverhead] = useState(String(defaults.monthlyOverhead));
 
   const results = useMemo(() => {
-    const revenue = jobsPerMonth * pricePerJob;
-    const laborCost = jobsPerMonth * hoursPerJob * laborCostPerHour;
-    const fuelCost = jobsPerMonth * vehicleFuelPerJob;
-    const totalCost = laborCost + fuelCost + monthlyOverhead;
+    const jobs = toNum(jobsPerMonth);
+    const price = toNum(pricePerJob);
+    const hours = toNum(hoursPerJob);
+    const labor = toNum(laborCostPerHour);
+    const fuel = toNum(vehicleFuelPerJob);
+    const overhead = toNum(monthlyOverhead);
+
+    const revenue = jobs * price;
+    const laborCost = jobs * hours * labor;
+    const fuelCost = jobs * fuel;
+    const totalCost = laborCost + fuelCost + overhead;
     const profit = revenue - totalCost;
     const marginPct = revenue > 0 ? (profit / revenue) * 100 : 0;
-    const costPerJob = jobsPerMonth > 0 ? totalCost / jobsPerMonth : 0;
+    const costPerJob = jobs > 0 ? totalCost / jobs : 0;
 
-    return { revenue, laborCost, fuelCost, totalCost, profit, marginPct, breakEvenPrice: costPerJob };
+    return { revenue, laborCost, fuelCost, overhead, totalCost, profit, marginPct, breakEvenPrice: costPerJob };
   }, [jobsPerMonth, pricePerJob, hoursPerJob, laborCostPerHour, vehicleFuelPerJob, monthlyOverhead]);
 
   const marginColor =
@@ -73,10 +90,11 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={jobsPerMonth}
-              onChange={(e) => setJobsPerMonth(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setJobsPerMonth(e.target.value)}
+              className={inputClass}
             />
           </div>
 
@@ -86,10 +104,11 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={pricePerJob}
-              onChange={(e) => setPricePerJob(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setPricePerJob(e.target.value)}
+              className={inputClass}
             />
           </div>
 
@@ -99,11 +118,12 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               step={0.25}
               value={hoursPerJob}
-              onChange={(e) => setHoursPerJob(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setHoursPerJob(e.target.value)}
+              className={inputClass}
             />
           </div>
 
@@ -111,10 +131,11 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             <label className="block text-sm text-ink/70 mb-1">Labor cost per hour ({symbol})</label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={laborCostPerHour}
-              onChange={(e) => setLaborCostPerHour(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setLaborCostPerHour(e.target.value)}
+              className={inputClass}
             />
           </div>
 
@@ -124,10 +145,11 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={vehicleFuelPerJob}
-              onChange={(e) => setVehicleFuelPerJob(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setVehicleFuelPerJob(e.target.value)}
+              className={inputClass}
             />
           </div>
 
@@ -137,10 +159,11 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={monthlyOverhead}
-              onChange={(e) => setMonthlyOverhead(Number(e.target.value) || 0)}
-              className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-ink placeholder-sand focus:outline-none focus:ring-2 focus:ring-accent-from"
+              onChange={(e) => setMonthlyOverhead(e.target.value)}
+              className={inputClass}
             />
           </div>
         </div>
@@ -161,7 +184,7 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
             </div>
             <div className="flex justify-between text-sm text-ink/70">
               <span>Overhead</span>
-              <span className="text-ink font-medium">{fmt(monthlyOverhead)}</span>
+              <span className="text-ink font-medium">{fmt(results.overhead)}</span>
             </div>
             <div className="border-t border-line pt-3 flex justify-between text-sm">
               <span className="text-ink/70">Total cost</span>
@@ -191,23 +214,3 @@ export default function TradeCalculator({ config }: { config: TradeCalculatorCon
 
           <div className="mt-6 rounded-xl bg-paper border border-line p-4">
             <p className="text-sm text-ink/70">Break-even price per {jobUnitLabel}</p>
-            <p className="text-xl font-semibold text-ink mt-0.5">{fmt(results.breakEvenPrice)}</p>
-            <p className="text-xs text-ink/60 mt-1">
-              Charging below this loses you money once labor, fuel, and overhead are covered.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-sm text-ink/70">Want more customers finding pages like this one?</p>
-        
-        <a href="/audit"
-          className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-from to-accent-from px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity"
-        >
-          Run a free SEO audit
-        </a>
-      </div>
-    </div>
-  );
-}
