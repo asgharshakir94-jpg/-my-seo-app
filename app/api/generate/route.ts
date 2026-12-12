@@ -134,7 +134,7 @@ async function fetchArticleImage(keyword: string, requestId: string): Promise<{ 
 
       return {
         url: photo.urls.regular,
-        alt: photo.alt_description || keyword,
+        alt: keyword,
         credit: photo.user.name,
         creditUrl: photo.user.links.html,
       };
