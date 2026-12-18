@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const { data: articles, error } = await supabase
         .from('campaigns')
         .select('slug, created_at')
+        .in('status', ['approved', 'exported'])
         .not('slug', 'is', null);
 
       if (!error && articles) {
