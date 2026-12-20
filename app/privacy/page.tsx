@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       <main className="max-w-3xl mx-auto p-6 md:p-10 space-y-8">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-ink">Privacy Policy</h1>
-          <p className="text-sm text-slate mt-2">Last updated: July 16, 2026</p>
+          <p className="text-sm text-slate mt-2">Last updated: December 20, 2026</p>
         </div>
 
         <section className="space-y-3">
@@ -127,7 +127,32 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-ink">10. Contact Us</h2>
+          <h2 className="text-lg font-semibold text-ink">10. Advertising and Cookies</h2>
+          <p className="text-sm text-ink/80 leading-relaxed">
+            We may show advertisements on our blog pages through Google AdSense. Third-party vendors,
+            including Google, use cookies to serve ads based on previous visits to this website or other
+            websites. The use of advertising cookies by Google enables it and its partners to serve ads
+            to you based on your visit to this site and other sites on the internet.
+          </p>
+          <p className="text-sm text-ink/80 leading-relaxed">
+            You can opt out of personalized advertising by visiting{' '}
+            <a href="https://adssettings.google.com" className="text-accent-text underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              Google Ads Settings
+            </a>.
+            You can also opt out of the use of cookies by some third-party vendors for personalized
+            advertising at{' '}
+            <a href="https://www.aboutads.info" className="text-accent-text underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              aboutads.info
+            </a>.
+            To learn more about how Google uses information from sites that use its services, visit{' '}
+            <a href="https://policies.google.com/technologies/partner-sites" className="text-accent-text underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              Google Privacy and Terms
+            </a>.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-ink">11. Contact Us</h2>
           <p className="text-sm text-ink/80 leading-relaxed">
             If you have questions about this Privacy Policy or wish to exercise your data rights,
             contact us via our{' '}
