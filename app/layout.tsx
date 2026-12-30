@@ -32,16 +32,16 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/home-og.png",
+        url: "/home-og-v2.png",
         width: 1200,
         height: 630,
-        alt: "RankinSEO: done-for-you SEO for roofers, HVAC, solar and plumbing",
+        alt: "RankinSEO: SEO articles for roofers, HVAC, solar and plumbing",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/home-og.png"],
+    images: ["/home-og-v2.png"],
   },
   other: {
     "google-adsense-account": "ca-pub-4792251512234769",
