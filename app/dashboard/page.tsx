@@ -256,6 +256,14 @@ export default function DashboardPage() {
       <div className="text-xs text-slate font-mono bg-paper px-3 py-2 rounded-md border border-line">
        Engine: <span className="text-accent-text font-semibold">gpt-5.6-terra</span> · Risk-check: <span className="text-accent-text font-semibold">gpt-5.6-luna</span>
       </div>
+      <a
+        href="https://polar.sh/rankinseo/portal"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs font-bold text-ink border border-line bg-paper rounded-md px-4 py-2 hover:bg-surface"
+      >
+        Manage or cancel subscription
+      </a>
       <button
       onClick={handleLogout}
       className="text-xs font-bold text-white bg-gradient-to-r from-accent-from to-accent-to rounded-md px-4 py-2 hover:opacity-90 active:scale-95 transition-all duration-200 shadow-accent"
