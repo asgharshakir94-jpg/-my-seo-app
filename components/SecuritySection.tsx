@@ -11,7 +11,7 @@ const securityPoints = [
     icon: ShieldCheck,
     title: "Hosted on established platforms",
     description:
-      "RankinSEO runs on Vercel, with data stored in Supabase. Payments are handled securely by Lemon Squeezy.",
+      "RankinSEO runs on Vercel, with data stored in Supabase. Payments are handled securely by Polar.",
   },
   {
     icon: Users,

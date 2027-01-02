@@ -6,7 +6,7 @@ const faqs = [
   {
     question: "Is there a free trial available?",
     answer:
-      "Yes. The Starter plan includes a 14-day free trial. Checkout asks for a card, and you are charged $49 a month after the 14 days unless you cancel first. You can cancel anytime. Payments are handled securely by Lemon Squeezy.",
+      "Yes. The Starter plan includes a 14-day free trial. Checkout asks for a card, and you are charged $49 a month after the 14 days unless you cancel first. You can cancel anytime. Payments are handled securely by Polar.",
   },
   {
     question: "Can I change plans later?",

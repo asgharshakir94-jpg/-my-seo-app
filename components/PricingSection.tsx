@@ -1,14 +1,6 @@
 "use client";
 
 import { createClient } from '@/lib/supabase/client';
-import { useEffect } from "react";
-
-declare global {
-  interface Window {
-    createLemonSqueezy: any;
-    LemonSqueezy: any;
-  }
-}
 
 type Plan = {
   name: string;
@@ -16,7 +8,7 @@ type Plan = {
   price: string;
   features: string[];
   cta: string;
-  checkoutId?: string;
+  checkoutUrl?: string;
   href: string | null;
   highlighted: boolean;
 };
@@ -28,7 +20,7 @@ const plans: Plan[] = [
     price: "$49",
     features: ["10 SEO articles per month", "Keyword research for your business", "You review and publish each article on your own website"],
     cta: "Start 14-day Trial",
-    checkoutId: "2a0b208d-83ce-4029-b9ea-3b155ae62b83",
+    checkoutUrl: "https://buy.polar.sh/polar_cl_Vw1ds4kTpUB9niurCo7yOJedeGRFLxTsM5GHp1wfApL",
     href: null,
     highlighted: false,
   },
@@ -38,29 +30,15 @@ const plans: Plan[] = [
     price: "$129",
     features: ["30 SEO articles per month", "Keyword research for your business", "You review and publish each article on your own website"],
     cta: "Choose Growth",
-    checkoutId: "4accf49a-1b3c-42df-9823-1e73672cde19",
+    checkoutUrl: "https://buy.polar.sh/polar_cl_I7AfUVKU84vTZqVnn7p1fm5P4s56pX8kzJrnZ4GWldC",
     href: null,
     highlighted: true,
   },
 ];
 
 export default function PricingSection() {
-  useEffect(() => {
-    if (typeof window !== "undefined" && !window.createLemonSqueezy) {
-      const script = document.createElement("script");
-      script.src = "https://app.lemonsqueezy.com/js/lemon.js";
-      script.defer = true;
-      script.onload = () => {
-        if (window.createLemonSqueezy) {
-          window.createLemonSqueezy();
-        }
-      };
-      document.body.appendChild(script);
-    }
-  }, []);
-
-  const handleCheckout = async (checkoutId?: string) => {
-    if (!checkoutId) return;
+  const handleCheckout = async (checkoutUrl?: string) => {
+    if (!checkoutUrl) return;
 
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -71,18 +49,11 @@ export default function PricingSection() {
     }
 
     const params = new URLSearchParams({
-      "checkout[email]": user.email || "",
-      "checkout[custom][user_id]": user.id,
-      embed: "1",
+      customer_email: user.email || "",
+      reference_id: user.id,
     });
 
-    const checkoutUrl = `https://rankinseo.lemonsqueezy.com/checkout/buy/${checkoutId}?${params.toString()}`;
-
-    if (window.LemonSqueezy?.Url?.Open) {
-      window.LemonSqueezy.Url.Open(checkoutUrl);
-    } else {
-      window.location.href = checkoutUrl;
-    }
+    window.location.href = `${checkoutUrl}?${params.toString()}`;
   };
 
   return (
@@ -154,7 +125,7 @@ export default function PricingSection() {
               </a>
             ) : (
               <button
-                onClick={() => handleCheckout(plan.checkoutId)}
+                onClick={() => handleCheckout(plan.checkoutUrl)}
                 className={`w-full text-center py-2 rounded-md font-medium transition ${
                   plan.highlighted
                     ? "bg-ink text-paper hover:opacity-90"
